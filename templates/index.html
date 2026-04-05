@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Using a tech-style font -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+</head>
+<body>
+    <!-- Splash Screen / Access Button -->
+    <div id="splash-screen" class="splash-overlay">
+        <div class="splash-content">
+            <div class="glitch-text" data-text="DVA">DVA</div>
+            <div id="splash-status" class="sub-text">SYSTEMS OFFLINE</div>
+            <div id="splash-weather" class="weather-text">SCANNING LOCAL METRICS...</div>
+            <button id="proceed-btn" class="proceed-btn">
+                <span class="btn-scan"></span>
+                PROCEED
+            </button>
+            <div class="security-text">BIOMETRIC ENCRYPTION ACTIVE</div>
+        </div>
+    </div>
+
+    <div class="assistant-container main-content-hidden" id="main-container">
+        <!-- Top Bar -->
+        <header class="top-bar panel">
+            <div class="top-left">
+               <span class="bracket-icon">┌</span> DESKTOP VOICE ASSISTANT
+            </div>
+            <div class="top-center">
+                <span class="blinking-dot"></span> VOICE INTERFACE ONLINE
+            </div>
+            <div class="top-right">
+                <span id="clock">00:00</span> <span class="bracket-icon">┐</span>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-grid">
+            <!-- Left Column -->
+            <div class="left-col">
+                <section class="panel audio-stream">
+                    <h3>AUDIO STREAM</h3>
+                    <div class="canvas-container">
+                        <canvas id="audioCanvas"></canvas>
+                    </div>
+                </section>
+                <section class="panel system-status">
+                    <h3>SYSTEM STATUS</h3>
+                    <div class="status-row">
+                        <span>PROCESSORS:</span> <span id="status-processors" class="status-value active-cyan">OPTIMAL</span>
+                    </div>
+                    <div class="status-row">
+                        <span>NETWORK:</span> <span id="status-network" class="status-value active-cyan">CONNECTED</span>
+                    </div>
+                    <div class="status-row">
+                        <span>AUDIO INPUT:</span> <span id="audio-input-status" class="status-value active-cyan">STANDBY</span>
+                    </div>
+                    <div class="status-row">
+                        <span>INTENSITY:</span>
+                        <div class="energy-meter-container">
+                            <div id="energy-bar" class="energy-bar"></div>
+                        </div>
+                    </div>
+                    <div class="status-row">
+                        <span>DIAGNOSTICS:</span> <span id="diag-status" class="status-value active-cyan">SYSTEM ONLINE</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Center Column -->
+            <div class="center-col">
+                <div class="mic-container">
+                    <div class="mic-circle" id="mic-btn">
+                        <i class="fa-solid fa-microphone"></i>
+                        <div class="circle-text">CLICK TO SPEAK</div>
+                    </div>
+                    <button id="voice-btn" class="voice-btn panel-btn"><i class="fa-solid fa-satellite-dish"></i> VOICE</button>
+                </div>
+                
+                <section class="panel dialogue-panel">
+                    <h3>INPUT RECEIVED</h3>
+                    <div id="transcription-text" class="text-content">AWAITING SPEECH...</div>
+                </section>
+
+                <section class="panel dialogue-panel">
+                    <h3>SYSTEM RESPONSE</h3>
+                    <div id="response-text" class="text-content">INITIALIZING...</div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-col">
+                <section class="panel network-panel">
+                    <h3>NETWORK STATUS</h3>
+                    <ul class="network-list">
+                        <li><span id="net-internet" class="dot cyan-dot"></span> INTERNET</li>
+                        <li><span id="net-youtube" class="dot cyan-dot"></span> YOUTUBE</li>
+                        <li><span id="net-github" class="dot cyan-dot"></span> GITHUB</li>
+                        <li><span id="net-satellite" class="dot cyan-dot"></span> LOCAL SERVER</li>
+                    </ul>
+                </section>
+                
+                <section class="panel ai-metrics">
+                    <h3>SYSTEM METRICS</h3>
+                    <div class="metric-row">
+                        <label>RESPONSE</label>
+                        <div class="progress-bar"><div id="metric-response" class="fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="metric-row">
+                        <label>ACCURACY</label>
+                        <div class="progress-bar"><div id="metric-accuracy" class="fill" style="width: 95%;"></div></div>
+                    </div>
+                    <div class="metric-row">
+                        <label>UPTIME</label>
+                        <div class="progress-bar"><div id="metric-uptime" class="fill" style="width: 98%;"></div></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Bottom Bar -->
+        <footer class="bottom-bar panel">
+            <span class="bracket-icon">└</span>
+            <div class="input-container">
+                <label id="input-method-label">VOICE INTERFACE READY / TEXT INPUT:</label>
+                <form id="text-command-form">
+                    <span class="cursor">></span>
+                    <input type="text" id="command-input" placeholder="Type command..." autocomplete="off">
+                </form>
+                <div class="init-text" id="init-text">SYSTEM READY / STANDBY</div>
+            </div>
+            <span class="bracket-icon">┘</span>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

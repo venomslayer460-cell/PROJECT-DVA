@@ -1,0 +1,14 @@
+Flask
+Flask-SocketIO
+SpeechRecognition
+AppOpener
+wikipedia
+eventlet
+sounddevice
+numpy
+vosk
+pyttsx3
+psutil
+pyaudio
+python-dotenv
+pywhatkit
